@@ -1,3 +1,9 @@
+## Leaf colour coverage · portfolio build
+
+Run `npm ci` and `npm run dev` with Node 24. Click **Inspect leaf** or open `/analysis/index.html`. Use a close crop of one leaf against a neutral background. Inspect yellow and brown areas within a green, yellow and brown colour mask. Choose **Try an example** for a reproducible test input. The new tool works locally and exports measured results as JSON. The preloaded dashboard and scenario flows are illustrative.
+
+The overlay measures colour only. Lighting and backgrounds affect it. It cannot identify diseases or recommend treatment. Run `node --test tests/measure.test.mjs` and `npm run build` to verify.
+
 # 🌾 CropGuard AI — AI-Powered Crop Disease Detection & Management System
 
 > **Smart India Hackathon (SIH) Prototype**  

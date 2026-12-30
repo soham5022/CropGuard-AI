@@ -38,6 +38,10 @@ export default function App() {
 
   // Trigger analysis flow
   const handleStartAnalysis = (image, preset) => {
+    if (!preset && image && apiService.getConfig().mode === 'demo') {
+      window.dispatchEvent(new CustomEvent('measure-input', { detail: image }))
+      return
+    }
     setIsAnalyzing(true);
   };
 
@@ -46,6 +50,10 @@ export default function App() {
     setIsAnalyzing(false);
     const activeImage = uploadedImage || (selectedPreset ? selectedPreset.image : null);
     const diagnosis = await apiService.predictCropDisease(activeImage, selectedPreset);
+    if (diagnosis.warning && !selectedPreset) {
+      window.dispatchEvent(new CustomEvent('measure-input', { detail: activeImage }))
+      return
+    }
     setResultData({
       ...diagnosis,
       imageUrl: activeImage
